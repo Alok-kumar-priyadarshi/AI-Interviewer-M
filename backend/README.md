@@ -72,7 +72,7 @@ Each service is its own Vercel project. The `vercel.json` in its folder has the 
 | `VOICE`, `VOICE_SPEED` (optional) | | | | | Yes |
 
 - Create each new secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
-- The `..._URL` values are the live addresses, such as `https://my-resume-service.vercel.app`, without a `/` at the end.
+- The `..._URL` values are the live addresses, such as `https://my-resume-service.vercel.app`.
 - `cle1` in `vercel.json` is the region next to Neon in Ohio. If the databases move to Singapore, write `sin1`. Far away
   from its database, a service is slow.
 

@@ -1,9 +1,13 @@
 """Settings, read from .env or from environment variables."""
 
 from pathlib import Path
+from typing import Annotated
 
-from pydantic import Field
+from pydantic import AfterValidator, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# A "/" at the end of an address would break every call to that service.
+ServiceUrl = Annotated[str, AfterValidator(lambda address: address.rstrip("/"))]
 
 
 class Settings(BaseSettings):
@@ -18,7 +22,7 @@ class Settings(BaseSettings):
     jwt_secret: str = Field(min_length=32)
     service_key: str = Field(min_length=32)
     groq_api_key: str
-    interview_url: str
+    interview_url: ServiceUrl
 
 
 settings = Settings()

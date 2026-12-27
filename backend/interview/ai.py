@@ -96,6 +96,7 @@ async def create_questions(
     resume_count: int,
 ) -> NewQuestions:
     # Prepared here, because Python 3.11 allows no backslash inside an f-string.
+    person = _as_data(f"Role: {profile['role']} ({profile['field']})\nSkills: {', '.join(skills)}")
     parts = _as_data("\n---\n".join(resume_parts))
     earlier = _as_data("\n".join(earlier_questions))
     data = f"""Level: {level}
@@ -103,8 +104,7 @@ Number of general questions: {general_count}
 Number of resume questions: {resume_count}
 
 <person>
-Role: {profile["role"]} ({profile["field"]})
-Skills: {", ".join(skills)}
+{person}
 </person>
 
 <resume_parts>

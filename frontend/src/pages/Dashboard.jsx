@@ -218,6 +218,7 @@ function PastInterviews({ data, error: loadError, reload, change }) {
     run(async () => {
       change(data.filter((item) => item !== interview)); // Shown at once
       await api.deleteInterview(interview.id).finally(reload);
+      forget("progress");
     });
   }
 

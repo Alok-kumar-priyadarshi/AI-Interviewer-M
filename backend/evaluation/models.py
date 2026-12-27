@@ -24,9 +24,8 @@ class Evaluation(Base):
     user_id: Mapped[UUID]
     level: Mapped[str]
     counts_for_progress: Mapped[bool]  # False if the interview was ended early
-    overall_score: Mapped[Decimal | None] = mapped_column(
-        Numeric(5, 2)
-    )  # 0 to 100. Empty until all is scored
+    # 0 to 100. Empty until all is scored
+    overall_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 

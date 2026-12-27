@@ -83,7 +83,7 @@ export default function Interview() {
         setError(problem.status === 409 ? problem.message : `Your answer was not saved. ${problem.message}`);
         setLatest(problem.status === 409 ? await api.getInterview(id).catch(() => interview) : interview);
       } finally {
-        setSending(false);
+        if (!isKnown) setSending(false); // Otherwise the next answer could be on its way already
       }
     });
   }

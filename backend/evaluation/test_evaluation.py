@@ -19,7 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import ai
 import other_services
 import scoring
-from config import settings
+from config import Settings, settings
 from database import engine, get_session
 from main import app
 from models import AnswerScore, Base
@@ -289,3 +289,7 @@ async def test_the_scoring_model_is_never_replaced(monkeypatch):
     assert [model for model, _ in asked] == [ai.MODEL]
     # The answer cannot leave its tag.
     assert asked[0][1].count("</answer>") == 1
+
+
+def test_a_slash_at_the_end_of_an_address_is_removed():
+    assert Settings(interview_url="https://a.test/").interview_url == "https://a.test"

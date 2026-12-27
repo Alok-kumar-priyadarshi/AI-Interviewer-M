@@ -69,9 +69,8 @@ def _load_voice(name: str) -> np.ndarray:
 
 def _download(file: str) -> str:
     folder = MODELS_FOLDER / MODEL.split("/")[1]
-    if (
-        folder / file
-    ).is_file():  # On the live site nothing can be written, so changes are not checked
+    # On the live site nothing can be written, so files that exist are not checked for changes.
+    if (folder / file).is_file():
         return str(folder / file)
     return hf_hub_download(MODEL, file, revision=REVISION, local_dir=folder)
 

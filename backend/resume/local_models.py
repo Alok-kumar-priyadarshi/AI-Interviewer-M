@@ -75,7 +75,7 @@ def _load(repository: str, revision: str, model_file: str) -> tuple[CompiledToke
 
 
 if __name__ == "__main__":
-    print("Downloading the models, about 180 MB. This happens only once.")
+    print("Downloading the models, about 170 MB. This happens only once.")
     embed_texts(["test"])
     contains_injection("test")
     print("The models are ready.")

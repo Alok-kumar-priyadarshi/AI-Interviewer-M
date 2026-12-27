@@ -8,6 +8,7 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import other_services
+from config import Settings
 from database import engine, get_session
 from main import app
 from models import Base, LoginSession, User
@@ -176,6 +177,12 @@ async def test_account_stays_if_another_service_fails(client, monkeypatch):
     headers = token_of(await register(client))
     assert (await delete_account(client, headers)).status_code == 503
     assert (await login(client)).status_code == 200
+
+
+def test_a_slash_at_the_end_of_an_address_is_removed():
+    names = ("resume_url", "interview_url", "evaluation_url", "speech_url")
+    changed = Settings(**dict.fromkeys(names, "https://a.test/"))
+    assert {getattr(changed, name) for name in names} == {"https://a.test"}
 
 
 async def test_failed_calls_to_other_services_are_noticed(monkeypatch):
