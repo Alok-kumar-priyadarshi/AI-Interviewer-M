@@ -1,0 +1,9 @@
+# Secrets. Only the empty example is shared
+.env
+.env.*
+!.env.example
+
+# Created by Python
+.venv/
+__pycache__/
+.pytest_cache/

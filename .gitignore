@@ -1,0 +1,17 @@
+# Notes and instructions that stay on this computer
+/docs/
+/context/
+/CLAUDE.md
+/.claude/
+
+# Secrets. Only the empty examples are shared
+.env
+.env.*
+!.env.example
+
+# Settings of the computer and the editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
