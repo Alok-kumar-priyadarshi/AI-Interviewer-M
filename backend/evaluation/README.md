@@ -57,4 +57,5 @@ Every test is undone at the end, so the tests never change real data. They do no
 | `ai.py` | Asks Groq which key points are in an answer |
 | `other_services.py` | Gets the answers from the Interview service |
 | `config.py` | Reads the settings |
+| `vercel.json` | Settings for the live site on Vercel |
 | `database.py`, `create_tables.py` | Database connection, and creating the tables |

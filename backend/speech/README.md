@@ -21,7 +21,7 @@ If there is no `.env` yet, copy `.env.example` to `.env`. Then fill in:
 - `JWT_SECRET` and `SERVICE_KEY`: the same values as in the User service
 - `GROQ_API_KEY`: from https://console.groq.com/keys
 
-Create the tables, and download the voice model (330 MB, only once). Both are safe to run again:
+Create the tables, and download the voice model (165 MB, only once). Both are safe to run again:
 
 ```powershell
 python create_tables.py
@@ -32,7 +32,7 @@ python voice.py
 
 1. Run `python voice.py`. It creates a sample of each voice in `models/samples`.
 2. Listen to them, and write the name of the best one after `VOICE=` in `.env`.
-3. Restart the service.
+3. Restart the service. On Vercel, change `VOICE` in the project's settings and deploy again.
 
 | Accent | Women | Men |
 |---|---|---|
@@ -73,4 +73,5 @@ Every test is undone at the end, so the tests never change real data. They do no
 | `voice.py` | Turns text into voice, with a model that runs inside this service |
 | `models/` | The downloaded voice model and the samples |
 | `config.py` | Reads the settings |
+| `vercel.json` | Settings for the live site on Vercel, and downloads the voice model during the build |
 | `database.py`, `create_tables.py` | Database connection, and creating the tables |

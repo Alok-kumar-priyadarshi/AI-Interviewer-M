@@ -62,7 +62,10 @@ def _run(model: tuple[str, str, str], text: str) -> np.ndarray:
 def _load(repository: str, revision: str, model_file: str) -> tuple[CompiledTokenizer, InferenceSession]:
     folder = MODELS_FOLDER / repository.split("/")[1]
     paths = [
-        hf_hub_download(repository, file, revision=revision, local_dir=folder)
+        # On the live site nothing can be written, so files that exist are not checked for changes.
+        str(folder / file)
+        if (folder / file).is_file()
+        else hf_hub_download(repository, file, revision=revision, local_dir=folder)
         for file in ("tokenizer.json", model_file)
     ]
     tokenizer = Tokenizer.from_file(paths[0])

@@ -6,3 +6,6 @@
 # Downloaded packages and the finished website
 node_modules/
 dist/
+
+# Link to the Vercel project
+.vercel/

@@ -56,7 +56,9 @@ def create_audio(text: str, voice: str = settings.voice) -> bytes:
 
 @lru_cache
 def _load_model() -> tuple[Tokenizer, InferenceSession]:
-    return Tokenizer(), InferenceSession(_download("onnx/model.onnx"), providers=["CPUExecutionProvider"])
+    return Tokenizer(), InferenceSession(
+        _download("onnx/model_fp16.onnx"), providers=["CPUExecutionProvider"]
+    )
 
 
 @lru_cache
@@ -66,11 +68,16 @@ def _load_voice(name: str) -> np.ndarray:
 
 
 def _download(file: str) -> str:
-    return hf_hub_download(MODEL, file, revision=REVISION, local_dir=MODELS_FOLDER / MODEL.split("/")[1])
+    folder = MODELS_FOLDER / MODEL.split("/")[1]
+    if (
+        folder / file
+    ).is_file():  # On the live site nothing can be written, so changes are not checked
+        return str(folder / file)
+    return hf_hub_download(MODEL, file, revision=REVISION, local_dir=folder)
 
 
 if __name__ == "__main__":
-    print("Downloading the voice model, about 330 MB. This happens only once.")
+    print("Downloading the voice model, about 165 MB. This happens only once.")
     folder = MODELS_FOLDER / "samples"
     folder.mkdir(parents=True, exist_ok=True)
     for name in dict.fromkeys([*SAMPLE_VOICES, settings.voice]):

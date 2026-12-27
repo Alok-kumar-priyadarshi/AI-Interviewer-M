@@ -54,6 +54,7 @@ Every test is undone at the end, so the tests never change real data. They do no
 | `auth.py` | Passwords, login tokens, and the login session |
 | `other_services.py` | Asks the other four services to delete a user's data |
 | `config.py` | Reads the settings |
+| `vercel.json` | Settings for the live site on Vercel |
 | `database.py`, `create_tables.py` | Database connection, and creating the tables |
 
 The login cookie is only sent over a secure connection. Chrome, Edge and Firefox accept `localhost` as secure. Safari does

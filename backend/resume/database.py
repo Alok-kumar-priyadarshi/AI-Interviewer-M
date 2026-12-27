@@ -51,13 +51,13 @@ new_session = async_sessionmaker(engine, expire_on_commit=False)
 @event.listens_for(engine.sync_engine, "connect")
 @event.listens_for(engine.sync_engine, "checkin")
 def _remember_use(_connection: Any, record: Any) -> None:
-    record.info["used_at"] = time.monotonic()
+    record.info["used_at"] = time.time()
 
 
 @event.listens_for(engine.sync_engine, "checkout")
 def _check_if_unused_for_long(connection: Any, record: Any, _proxy: Any) -> None:
     """Neon can close a connection that is not used. Checking every time would cost a trip."""
-    if time.monotonic() - record.info["used_at"] < CHECK_AFTER_SECONDS:
+    if time.time() - record.info["used_at"] < CHECK_AFTER_SECONDS:
         return
     try:
         engine.dialect.do_ping(connection)

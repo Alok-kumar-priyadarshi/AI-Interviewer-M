@@ -45,6 +45,37 @@ They call each other over HTTP, on addresses that start with `/internal`. These 
 | Interview | Evaluation | Delete the result of a deleted interview |
 | User | The other four | Delete all data of a deleted account |
 
+## Put it online on Vercel
+
+Each service is its own Vercel project. The `vercel.json` in its folder has the settings.
+
+1. In Vercel, add a new project from the GitHub repository. Set its **Root Directory** to the folder of the service, such
+   as `backend/user`. Do this for all five. The first deployment can fail, because the values are still missing.
+2. Add the values below under **Settings > Environment Variables**. Never upload a `.env` file.
+3. Create the tables in each live database. In the folder of the service, with its virtual environment active:
+   `$env:DATABASE_URL="<live address>"; python create_tables.py`. Then close this terminal.
+4. Deploy again, because new values only work after a new deployment.
+5. Open `/health` on the address of each service. It shows `{"status":"ok"}`.
+6. Put the website online: [frontend/README.md](../frontend/README.md).
+
+| Value | User | Resume | Interview | Evaluation | Speech |
+|---|---|---|---|---|---|
+| `DATABASE_URL`: a live database, different for each | Yes | Yes | Yes | Yes | Yes |
+| `JWT_SECRET`, `SERVICE_KEY`: new ones, the same in all five | Yes | Yes | Yes | Yes | Yes |
+| `GROQ_API_KEY` | | Yes | Yes | Yes | Yes |
+| `RESUME_URL` | Yes | | Yes | | |
+| `INTERVIEW_URL` | Yes | | | Yes | |
+| `EVALUATION_URL` | Yes | | Yes | | |
+| `SPEECH_URL` | Yes | | | | |
+| `CLIENT_IP_HEADER`: `x-real-ip` | Yes | | | | |
+| `AWS_...` (four values) and `STORAGE_BUCKET` | | Yes | | | |
+| `VOICE`, `VOICE_SPEED` (optional) | | | | | Yes |
+
+- Create each new secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+- The `..._URL` values are the live addresses, such as `https://my-resume-service.vercel.app`, without a `/` at the end.
+- `cle1` in `vercel.json` is the region next to Neon in Ohio. If the databases move to Singapore, write `sin1`. Far away
+  from its database, a service is slow.
+
 ## Rules
 
 - A service never imports code from another service, and never uses another service's database.

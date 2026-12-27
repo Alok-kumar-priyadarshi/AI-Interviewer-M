@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/:path(api/users.*)",
+      "destination": "https://YOUR-USER-SERVICE.vercel.app/:path"
+    },
+    {
+      "source": "/:path(api/resumes.*)",
+      "destination": "https://YOUR-RESUME-SERVICE.vercel.app/:path"
+    },
+    {
+      "source": "/:path(api/interviews.*)",
+      "destination": "https://YOUR-INTERVIEW-SERVICE.vercel.app/:path"
+    },
+    {
+      "source": "/:path(api/evaluations.*)",
+      "destination": "https://YOUR-EVALUATION-SERVICE.vercel.app/:path"
+    },
+    {
+      "source": "/:path(api/speech.*)",
+      "destination": "https://YOUR-SPEECH-SERVICE.vercel.app/:path"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self), camera=(), geolocation=()"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}

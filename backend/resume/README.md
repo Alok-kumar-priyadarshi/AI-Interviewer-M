@@ -81,4 +81,5 @@ Every test is undone at the end, so the tests never change real data. They do no
 | `ai.py` | Asks Groq for the job profile |
 | `storage.py` | Keeps the original files in Neon Object Storage |
 | `config.py` | Reads the settings |
+| `vercel.json` | Settings for the live site on Vercel, and downloads the two local models during the build |
 | `database.py`, `create_tables.py` | Database connection, and creating the tables |

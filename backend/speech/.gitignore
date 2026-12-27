@@ -10,3 +10,6 @@ __pycache__/
 
 # Downloaded AI models
 /models/
+
+# Link to the Vercel project
+.vercel/
