@@ -74,4 +74,5 @@ Every test is undone at the end, so the tests never change real data. They do no
 | `models/` | The downloaded voice model and the samples |
 | `config.py` | Reads the settings |
 | `vercel.json` | Settings for the live site on Vercel, and downloads the voice model during the build |
+| `.python-version` | The Python version for the live site. The newest one does not work with all packages yet |
 | `database.py`, `create_tables.py` | Database connection, and creating the tables |

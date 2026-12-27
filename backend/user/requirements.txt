@@ -1,4 +1,5 @@
 fastapi==0.168.5
+fastapi-cli==0.0.35
 uvicorn[standard]==0.58.0
 pydantic-settings==2.16.4
 pydantic[email]==2.14.4
